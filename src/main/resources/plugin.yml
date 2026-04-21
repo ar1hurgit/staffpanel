@@ -1,0 +1,102 @@
+name: StaffPanel
+version: '${version}'
+main: me.ar1hurgit.staffpanel.StaffPanelPlugin
+api-version: '1.21'
+description: Premium Paper staff panel with moderation suite, reports, freeze, vanish and staff tooling.
+authors:
+  - ar1hurgit
+  - Codex
+permissions:
+  staffpanel.use:
+    description: Open the main staff panel.
+    default: op
+  staffpanel.gui.reports:
+    description: Open report management GUIs.
+    default: op
+  staff.ban:
+    description: Ban players.
+    default: op
+  staff.tempban:
+    description: Temporarily ban players.
+    default: op
+  staff.mute:
+    description: Mute players.
+    default: op
+  staff.kick:
+    description: Kick players.
+    default: op
+  staff.warn:
+    description: Warn players.
+    default: op
+  staff.unban:
+    description: Remove bans.
+    default: op
+  staff.clearwarns:
+    description: Clear warnings.
+    default: op
+  staff.vanish:
+    description: Toggle vanish.
+    default: op
+  staff.vanish.see:
+    description: See vanished staff.
+    default: op
+  staff.mode:
+    description: Toggle staff mode.
+    default: op
+  staff.freeze:
+    description: Freeze players.
+    default: op
+  staff.invsee:
+    description: Inspect inventories.
+    default: op
+  staff.ecsee:
+    description: Inspect ender chests.
+    default: op
+  staff.staffchat:
+    description: Use staff chat.
+    default: op
+  staff.tp:
+    description: Teleport to players.
+    default: op
+  staff.tphere:
+    description: Teleport players to you.
+    default: op
+  staff.randomtp:
+    description: Teleport to a random online player.
+    default: op
+  staff.gmsp:
+    description: Switch to spectator mode.
+    default: op
+  staff.gmc:
+    description: Switch to creative mode.
+    default: op
+  staff.feed:
+    description: Feed yourself.
+    default: op
+  staff.heal:
+    description: Heal yourself.
+    default: op
+  staff.reports:
+    description: Manage reports.
+    default: op
+  staff.report:
+    description: Create player reports.
+    default: true
+  staff.history:
+    description: View player history.
+    default: op
+  staff.notes:
+    description: Manage player notes.
+    default: op
+  staff.logs:
+    description: View staff logs.
+    default: op
+  staff.alerts:
+    description: Receive staff alerts.
+    default: op
+  staff.chatcontrol:
+    description: Manage chat state.
+    default: op
+  staff.chat.bypass:
+    description: Bypass chat locks and slowmode.
+    default: op

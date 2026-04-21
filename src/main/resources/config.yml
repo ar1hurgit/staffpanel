@@ -1,0 +1,128 @@
+database:
+  mode: YAML
+  sqlite-file: staffpanel.db
+
+gui:
+  staff-panel-title: "&8Staff Panel &7• &6Controle"
+  reports-title: "&8Reports &7• &6Ouverts"
+  selector-title: "&8Selection &7• &6{action}"
+  player-info-title: "&8Infos &7• &6{player}"
+  sanctions-title: "&8Sanctions &7• &6{player}"
+  chat-control-title: "&8Chat Control"
+
+sounds:
+  gui-open: BLOCK_CHEST_OPEN
+  toggle-on: ENTITY_EXPERIENCE_ORB_PICKUP
+  toggle-off: BLOCK_NOTE_BLOCK_BASS
+  error: ENTITY_VILLAGER_NO
+  report: ENTITY_PLAYER_LEVELUP
+  alert: BLOCK_NOTE_BLOCK_PLING
+  freeze: ENTITY_ENDERMAN_STARE
+  success: ENTITY_PLAYER_LEVELUP
+
+freeze:
+  reminder-interval-seconds: 3
+  allowed-commands:
+    - /msg
+    - /r
+    - /helpop
+  auto-sanction:
+    enabled: true
+    type: TEMPBAN
+    duration: 7d
+    reason: "Déconnexion pendant un freeze staff"
+
+sanctions:
+  quick-mute-duration: 30m
+  quick-tempban-duration: 1d
+  max-staff-logs: 500
+  ban-screen: |
+    &8&m--------------------------------
+    &c&lSANCTION STAFF
+    &7Vous êtes banni du serveur.
+    &fRaison: &c{reason}
+    &fDurée: &6{duration}
+    &7Contactez un membre du staff si besoin.
+    &8&m--------------------------------
+  mute-message: "{prefix}&cTu es mute pendant encore &6{duration}&c. Raison: &f{reason}"
+
+alerts:
+  notify-first-join: true
+  notify-active-punishments: true
+  cps-threshold: 18
+  broadcast-automod-logs: true
+
+permissions:
+  base-staff: staffpanel.use
+  see-vanish: staff.vanish.see
+  receive-alerts: staff.alerts
+  reports: staff.reports
+  logs: staff.logs
+
+messages:
+  prefix: "&8[&6StaffPanel&8] "
+  framework:
+    no-permission: "{prefix}&cTu n'as pas la permission d'utiliser cette commande."
+    invalid-usage: "{prefix}&cUsage invalide. Essaie &f{usage}&c."
+    invalid-type: "{prefix}&cValeur invalide pour &f{parameter}&c. Type attendu: &6{type}&c."
+    invalid-sender: "{prefix}&cCette commande nécessite: &f{expected}&c."
+    player-not-found: "{prefix}&cLe joueur &f{input} &cn'a pas été trouvé."
+    cooldown: "{prefix}&cPatiente encore &6{seconds}s &cavant de réutiliser &f/{command}&c."
+    out-of-range: "{prefix}&cLa valeur de &f{parameter} &cdoit être entre &6{min} &cet &6{max}&c."
+    unknown-subcommand: "{prefix}&cSous-commande inconnue. Essaie &f/{command} help&c."
+    command-failed: "{prefix}&cUne erreur interne est survenue pendant l'exécution."
+    help-header: "&8[&6Aide&8] &7Commandes pour &f/{command}"
+    help-entry: "&6{usage} &8- &7{description}"
+    help-empty: "{prefix}&7Aucune sous-commande disponible."
+  generic:
+    player-only: "{prefix}&cCette action est réservée aux joueurs."
+    not-enough-players: "{prefix}&cAucun autre joueur valide n'est disponible."
+    target-self: "{prefix}&cTu ne peux pas te cibler toi-même."
+    state-updated: "{prefix}&aEtat mis à jour."
+    no-history: "{prefix}&7Aucun historique pour &f{player}&7."
+    no-notes: "{prefix}&7Aucune note pour &f{player}&7."
+    no-reports: "{prefix}&7Aucun report ouvert."
+    feature-loading: "{prefix}&eLes données staff sont encore en cours de chargement."
+  panel:
+    opened: "{prefix}&aPanel staff ouvert."
+    vanish-enabled: "{prefix}&aVanish activé."
+    vanish-disabled: "{prefix}&cVanish désactivé."
+    staffmode-enabled: "{prefix}&aStaff mode activé."
+    staffmode-disabled: "{prefix}&cStaff mode désactivé."
+    selector-opened: "{prefix}&7Sélectionne un joueur pour &f{action}&7."
+  freeze:
+    applied: "{prefix}&c{player} &fest maintenant freeze."
+    removed: "{prefix}&a{player} &fn'est plus freeze."
+    reminder: "&c&lTU ES FREEZE\n&7Ne te déconnecte pas.\n&fAttends un membre du staff."
+    blocked-command: "{prefix}&cTu ne peux pas utiliser cette commande pendant un freeze."
+    auto-sanction: "{prefix}&c{player} a quitté pendant un freeze. Sanction automatique appliquée."
+  reports:
+    created: "{prefix}&aReport envoyé contre &f{player}&a."
+    claimed: "{prefix}&aReport &f#{id} &aclaim."
+    closed: "{prefix}&aReport &f#{id} &afermé."
+    received-alert: "&c[REPORT] &f{reporter} &7a report &f{target} &7pour: &f{reason}"
+  sanctions:
+    ban: "{prefix}&c{player} a été banni. &7Raison: &f{reason}"
+    tempban: "{prefix}&c{player} a été tempban pendant &6{duration}&c. &7Raison: &f{reason}"
+    mute: "{prefix}&e{player} a été mute pendant &6{duration}&e. &7Raison: &f{reason}"
+    kick: "{prefix}&6{player} a été kick. &7Raison: &f{reason}"
+    warn: "{prefix}&e{player} a reçu un avertissement. &7Raison: &f{reason}"
+    unban: "{prefix}&aLes bans actifs de &f{player} &aont été levés."
+    clearwarns: "{prefix}&aLes warns actifs de &f{player} &aont été nettoyés."
+  staffchat:
+    enabled: "{prefix}&aStaff chat activé."
+    disabled: "{prefix}&cStaff chat désactivé."
+    format: "&8[&bStaffChat&8] &f{player} &8» &7{message}"
+  inspect:
+    invsee: "{prefix}&7Ouverture de l'inventaire de &f{player}&7."
+    ecsee: "{prefix}&7Ouverture de l'ender chest de &f{player}&7."
+    cps-started: "{prefix}&aSurveillance CPS activée sur &f{player}&a."
+  alerts:
+    suspect-join: "&6[ALERTE] &f{player} &7vient de rejoindre. &8• &7Première connexion: &f{firstJoin} &8• &7Sanction active: &f{activePunishment}"
+    automod: "&c[AUTOMOD] &7{details}"
+    high-cps: "&6[CPS] &f{player} &7atteint &f{cps} CPS"
+  history:
+    header: "&8&m---------------- &6Historique de {player} &8&m----------------"
+    sanctions-section: "&6Sanctions:"
+    reports-section: "&6Reports:"
+    notes-section: "&6Notes:"
